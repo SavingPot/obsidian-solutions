@@ -2,13 +2,14 @@
 
 > 一份博客式的配置记录：任务勾选即归档、类 VSCode 的文件树、按钮化操作、嵌入更干净。
 
-这个仓库记录我在用的 Obsidian 插件、CSS 片段和搭配方式，**不发布 Release**——可安装的产物都在各自项目的 Releases 里。两个自研项目以 git submodule 的方式挂在这里，方便对照配置和统一升级。
+这个仓库记录我在用的 Obsidian 插件、CSS 片段和搭配方式，**不发布 Release**——可安装的产物都在各自项目的 Releases 里。自研项目里，任务归档和隐藏嵌入标题两个仓库以 git submodule 的方式挂在这里，方便对照配置和统一升级；其余自研项目只在 README 里介绍。
 
 ## 方案总览
 
 | 模块 | 项目 | 作用 |
 |---|---|---|
 | 任务归档 | [To-Do to Done Mover (Indent)](https://github.com/SavingPot/obsidian-todo-done-mover-indent)（自研） | 勾选完成，任务立刻进 `DoneList` |
+| 日记入口 | [Mobile Daily Note Quick](https://github.com/SavingPot/obsidian-mobile-daily-note-quick)（自研） | 手机端一键打开今日日记，可设为启动时自动打开 |
 | 任务反馈 | Checkbox Sounds | 勾选时播放完成音效 |
 | 任务来源 | DidaSync | 滴答清单 / TickTick 与笔记同步 |
 | 文件浏览 | Neat File Tree | VSCode 风格的缩进线、目录头、顶层目录配色 |
@@ -41,6 +42,42 @@
 | 附加完成日期 | 关 |
 | 路径过滤模式 | `Whitelist` |
 | 目录 / 文件 | `<你的日记目录>` |
+
+### Mobile Daily Note Quick
+
+手机端打开今日日记的快捷入口，两个功能互相独立，可以分别开关：
+
+- **顶栏按钮**：手机顶栏按钮组里多一个日历图标，点一下打开今天的日记
+- **启动时自动打开**：每次打开 Obsidian（手机端）自动进今天的日记
+
+两者都只调用核心「日记」插件自己的命令 `daily-notes`（就是侧边栏那个日历图标背后的同一段代码），所以文件夹、日期格式（如 `YYYY-MM-DD`）、模板全部沿用核心插件的设置，不需要再配一遍；日记不存在时也会按同样的规则自动创建。
+
+安装：
+
+1. 克隆仓库并构建：
+
+```bash
+git clone https://github.com/SavingPot/obsidian-mobile-daily-note-quick.git
+cd obsidian-mobile-daily-note-quick
+npm install
+npm run build
+```
+
+2. 把 `main.js` 和 `manifest.json` 放到 `<你的 vault>/.obsidian/plugins/mobile-daily-note-quick/`
+3. 重载 Obsidian，在「设置 → 第三方插件」启用
+
+也可以直接把这两个文件复制到手机 vault 的对应目录，等同步完成再重启 Obsidian。
+
+> 只在手机端（含平板）生效。桌面端不注册命令、不显示设置页，启用它没有任何效果——桌面端本来就有核心「日记」自带的日历图标。
+
+可选配置（设置页只在手机端出现）：
+
+| 设置 | 推荐值 | 说明 |
+|---|---|---|
+| 显示顶栏按钮 | 开 | 关掉不影响启动时自动打开 |
+| 启动时自动打开今日日记 | 按习惯 | 会占用当前标签页，覆盖上次停留的笔记 |
+| 按钮位置 | 最左侧 | 也可改成最右侧 |
+| 图标 | `calendar-days` | 任何 Lucide 图标 ID，如 `calendar`、`notebook-pen` |
 
 ### Checkbox Sounds
 
@@ -173,7 +210,7 @@ git clone --recursive https://github.com/SavingPot/obsidian-solutions.git
 git submodule update --init --recursive
 ```
 
-其余插件都是社区插件，直接在 Obsidian 里安装，不放在本仓库里。
+其余插件都是社区插件，直接在 Obsidian 里安装，不放在本仓库里；自研的 Mobile Daily Note Quick 也只做介绍，没有挂 submodule。
 
 ## 为什么没有 Release
 
@@ -186,6 +223,7 @@ git submodule update --init --recursive
 ## 许可证
 
 - 插件 `todo-done-mover-indent`：GPL-3.0-only
+- 插件 `mobile-daily-note-quick`：MIT
 - CSS 片段 `hide-embed-title`：MIT
 - 本仓库文档：MIT
 
