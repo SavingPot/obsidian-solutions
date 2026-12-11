@@ -14,6 +14,7 @@
 | 文件浏览 | Neat File Tree | VSCode 风格的缩进线、目录头、顶层目录配色 |
 | 文件图标 | Iconize（`obsidian-icon-folder`） | 给文件夹和文件加图标 |
 | 交互控件 | Meta Bind | 笔记内按钮、输入框、下拉选择、开关 |
+| 标注 | Callout Studio | 自定义 callout：`idea` / `nice` / `happy` / `tomato` |
 | 嵌入阅读 | [Hide Embed Title](https://github.com/SavingPot/obsidian-hide-embed-title)（自研） | 隐藏嵌入笔记顶部的文件名标题 |
 
 ## 各组件
@@ -99,6 +100,47 @@ action:
   command: quickadd:choice:你的命令ID
 ```
 ````
+
+### Callout Studio
+
+用图形界面管理 callout：自定义类型、图标、明暗模式配色和别名，不用手写 CSS。
+
+- 安装：社区插件市场搜索 **Callout Studio**
+- 配置：在插件设置里新增类型，选图标和颜色；light / dark 可以分别配色
+- 支持别名，例如 `[!bulb]` 等同 `[!idea]`
+
+我在用的四个自定义 callout：
+
+| id | 显示名 | 图标 | 颜色 | 用途 |
+|---|---|---|---|---|
+| `idea` | Idea | 灯泡 | 黄 | 想法、灵感 |
+| `nice` | Nice | 拉炮 | 绿 | 今日高光、值得记住的完成 |
+| `happy` | Happy | 笑脸 | 青 | 开心的事 |
+| `tomato` | tomato | 🍅 | 橙 | 番茄钟 / 时间块 |
+
+块级用法：
+
+```markdown
+> [!idea] 一个想法
+> 内容
+
+> [!nice] 今日高光
+> 内容
+
+> [!happy] 开心的事
+> 内容
+
+> [!tomato] 今日
+> ![[某个看板]]
+```
+
+行内用法：
+
+```markdown
+给今日高光打上 [!nice]，给开心的事打上 [!happy]。
+```
+
+别名：`[!bulb]` = `[!idea]`；`[!best]`、`[!better]`、`[!congrat]` = `[!nice]`。
 
 ### Hide Embed Title
 
