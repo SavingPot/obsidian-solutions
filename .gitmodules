@@ -1,0 +1,6 @@
+[submodule "todo-done-mover-indent"]
+	path = todo-done-mover-indent
+	url = https://github.com/SavingPot/obsidian-todo-done-mover-indent.git
+[submodule "hide-embed-title"]
+	path = hide-embed-title
+	url = https://github.com/SavingPot/obsidian-hide-embed-title.git
